@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PURPLE-MEMORIES 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000, #2c0047, #1a002e);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 30px 20px;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* PAGE 1: LOGIN */
+        .page1 {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .title {
+            font-size: 42px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            color: #c8a2c8;
+            text-shadow: 0 0 30px #9932cc;
+            margin-bottom: 60px;
+        }
+
+        .pin-label {
+            font-size: 18px;
+            color: #d8bfd8;
+            margin-bottom: 20px;
+        }
+
+        .pin-input-container {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .pin-box {
+            width: 55px;
+            height: 65px;
+            background: rgba(75, 0, 130, 0.3);
+            border: 2px solid #9370db;
+            border-radius: 10px;
+            font-size: 28px;
+            text-align: center;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .pin-box:focus {
+            border-color: #da70d6;
+            box-shadow: 0 0 15px #da70d6;
+        }
+
+        .enter-btn {
+            padding: 14px 45px;
+            background: linear-gradient(135deg, #4b0082, #9932cc);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #9932cc;
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* PAGE 2: MUSIC */
+        .song-title {
+            font-size: 32px;
+            color: #dda0dd;
+            margin-top: 100px;
+            margin-bottom: 20px;
+        }
+
+        .song-artist {
+            font-size: 16px;
+            color: #b8860b;
+            margin-bottom: 40px;
+        }
+
+        .music-icon {
+            font-size: 60px;
+            margin-bottom: 30px;
+        }
+
+        audio {
+            width: 300px;
+            margin-bottom: 40px;
+        }
+
+        /* PAGES 3–11: PHOTOS */
+        .photo-container {
+            max-width: 450px;
+            margin: 0 auto;
+            padding-top: 40px;
+        }
+
+        .photo-container img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(153, 50, 204, 0.4);
+            margin-bottom: 20px;
+        }
+
+        /* LAST PAGE: LETTER */
+        .letter-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .letter-title {
+            font-size: 26px;
+            color: #dda0dd;
+            margin-bottom: 30px;
+        }
+
+        .letter {
+            background: rgba(75, 0, 130, 0.2);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid rgba(147, 112, 219, 0.4);
+            line-height: 1.9;
+            font-size: 16px;
+            color: #f0e6fa;
+            text-align: left;
+        }
+
+        /* NAVIGATION */
+        .nav-buttons {
+            position: fixed;
+            bottom: 25px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 25px;
+        }
+
+        .nav-btn {
+            padding: 10px 25px;
+            background: rgba(75, 0, 130, 0.5);
+            border: 1px solid #9370db;
+            border-radius: 25px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(147, 112, 219, 0.5);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .page-number {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #b8a0d4;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========================================== -->
+<!-- PAGE 1 — LOGIN SCREEN -->
+<!-- ========================================== -->
+<div class="page page1 active" id="page1">
+    <h1 class="title">PURPLE-MEMORIES</h1>
+    <p class="pin-label">Enter PIN to unlock 💜</p>
+    
+    <div class="pin-input-container">
+        <input type="text" class="pin-box" maxlength="1" data-index="0">
+        <input type="text" class="pin-box" maxlength="1" data-index="1">
+        <input type="text" class="pin-box" maxlength="1" data-index="2">
+        <input type="text" class="pin-box" maxlength="1" data-index="3">
+        <input type="text" class="pin-box" maxlength="1" data-index="4">
+        <input type="text" class="pin-box" maxlength="1" data-index="5">
+    </div>
+    
+    <button class="enter-btn" onclick="checkPIN()">Enter 💜</button>
+    <p class="error-msg" id="errorMsg">❌ Wrong PIN. Try again</p>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 2 — SONG -->
+<!-- ========================================== -->
+<div class="page" id="page2">
+    <div style="padding-top: 80px;">
+        <div class="music-icon">🎶</div>
+        <h2 class="song-title">Glad you Exist</h2>
+        <p class="song-artist">— Your Favorite Song 💜 —</p>
+        
+        <iframe 
+            style="border-radius:12px; border:none;"
+            src="https://open.spotify.com/embed/track/0VwIvvdSgoFzP4Qv3tYGhe?utm_source=generator" 
+            width="300" height="100" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">
+        </iframe>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 3 — PHOTO 1 -->
+<!-- ========================================== -->
+<div class="page" id="page3">
+    <div class="photo-container">
+        <img src="PHOTO-URL-1" alt="Memory 1">
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 4 — PHOTO 2 -->
+<!-- ========================================== -->
+<div class="page" id="page4">
+    <div class="photo-container">
+        <img src="PHOTO-URL-2" alt="Memory 2">
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 5 — PHOTO 3 -->
+<!-- ========================================== -->
+<div class="page" id="page5">
+    <div class="photo-container">
+        <img src="PHOTO-URL-3" alt="Memory 3">
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 6 — PHOTO 4 -->
+<!-- ========================================== -->
+<div class="page" id="page6">
+    <div class="photo-container">
+        <img src="PHOTO-URL-4" alt="Memory 4">
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 7 — PHOTO 5 -->
+<!-- ========================================== -->
+<div class="page" id="page7">
+    <div class="photo-container">
+        <img src="PHOTO-URL-5" alt="Memory 5">
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 8 — PHOTO 6 -->
+<!-- ========================================== -->
+<div class="page" id="page8">
+    <div class="photo-container">
+        <img src="PHOTO-URL-6" alt="Memory 6">
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 9 — PHOTO 7 -->
+<!-- ========================================== -->
+<div class="page" id="page9">
+    <div class="photo-container">
+        <img src="PHOTO-URL-7" alt="Memory 7">
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 10 — PHOTO 8 -->
+<!-- ========================================== -->
+<div class="page" id="page10">
+    <div class="photo-container">
+        <img src="PHOTO-URL-8" alt="Memory 8">
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 11 — PHOTO 9 -->
+<!-- ========================================== -->
+<div class="page" id="page11">
+    <div class="photo-container">
+        <img src="PHOTO-URL-9" alt="Memory 9">
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PAGE 12 — YOUR LETTER (NOT EDITED ✅) -->
+<!-- ========================================== -->
+<div class="page" id="page12">
+    <div class="letter-container">
+        <h2 class="letter-title">💌 Para Kanimo, Mahal</h2>
+        <div class="letter">
+            Mahal thank you for everything. Thank you sa tanan nimong sacrifices, sa imong patience, ug sa pagpili nga ipaglaban gihapon ang atong rs bisan daghan na kaayog pagsulay nga atong naagian. Kabalo ko nga dili lalim ang atong journey. Daghan tag sakit nga moments, misunderstandings, struggles, ug mga panahon nga murag kapoy na kaayo, pero here we are, still choosing each other.<br><br>
+
+            I want you to know Babe nga I appreciate every thing you do for us, even those sacrifices nga wala nimo ginapangistorya. Thank you for staying, for understanding, and for not giving up on what we have. I'm sorry for the times nga nakadugang ko sa imong kakapoy ug kasakit.<br><br>
+
+            I may not promise a perfect relationship, but I promise that I will keep choosing you, loving you, and fighting for us. I pray that someday, all the hardships we've been through will turn into beautiful memories nga atong balikan with grateful hearts. You deserve a love nga peaceful, genuine, and consistent. I promise to continue giving that kind of love to you and never ko mo give up.<br><br>
+
+            I love you, always mahal😘 Thank you for being my person, my home, and one of the most beautiful blessings God has given me. 💜
+        </div>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- NAVIGATION -->
+<!-- ========================================== -->
+<div class="nav-buttons" id="navButtons" style="display: none;">
+    <button class="nav-btn" id="prevBtn" onclick="goPrev()">← Back</button>
+    <button class="nav-btn" id="nextBtn" onclick="goNext()">Next →</button>
+</div>
+<div class="page-number" id="pageNumber" style="display: none;"></div>
+
+<script>
+    const CORRECT_PIN = '090823';
+    let currentPage = 1;
+    const totalPages = 12;
+
+    // Auto-focus next PIN box
+    document.querySelectorAll('.pin-box').forEach((box, index, boxes) => {
+        box.addEventListener('input', () => {
+            if (box.value && index < boxes.length - 1) {
+                boxes[index + 1].focus();
+            }
+        });
+        box.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !box.value && index > 0) {
+                boxes[index - 1].focus();
+            }
+        });
+    });
+
+    // Check PIN
+    function checkPIN() {
+        let pin = '';
+        document.querySelectorAll('.pin-box').forEach(b => pin += b.value);
+        
+        if (pin === CORRECT_PIN) {
+            document.getElementById('errorMsg').style.display = 'none';
+            goToPage(2);
+        } else {
+            document.getElementById('errorMsg').style.display = 'block';
+            document.querySelectorAll('.pin-box').forEach(b => b.value = '');
+            document.querySelector('.pin-box').focus();
+        }
+    }
+
+    // Navigate to specific page
+    function goToPage(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page' + page).classList.add('active');
+        currentPage = page;
+        
+        if (page > 1) {
+            document.getElementById('navButtons').style.display = 'flex';
+            document.getElementById('pageNumber').style.display = 'block';
+            document.getElementById('pageNumber').textContent = `${page - 1} / ${totalPages - 1}`;
+        } else {
+            document.getElementById('navButtons').style.display = 'none';
+            document.getElementById('pageNumber').style.display = 'none';
+        }
+        
+        document.getElementById('prevBtn').disabled = (page === 2);
+        document.getElementById('nextBtn').disabled = (page === totalPages);
+        window.scrollTo(0, 0);
+    }
+
+    function goNext() {
+        if (currentPage < totalPages) goToPage(currentPage + 1);
+    }
+
+    function goPrev() {
+        if (currentPage > 2) goToPage(currentPage - 1);
+    }
+</script>
+
+</body>
+</html>
